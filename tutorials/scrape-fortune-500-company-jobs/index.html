@@ -432,7 +432,7 @@ Every F500 company gets a recommended scraper - 100% coverage attempted,
     <div class="step" id="tier-1-ats">
       <span class="step-number">STEP 1</span>
       <h2>Tier 1: ATS-native scraping (covers 57% of the F500)</h2>
-      <p>The <a target="_blank" rel="sponsored noopener" href="/actors/career-site-jobs-scraper/">NanoScrape Career Site Jobs Scraper</a> talks to 40 ATS platforms directly through their public JSON APIs. It's fast (HTTP-only, no browser), cheap ($1 per 1,000 jobs), and returns structured data with consistent field names within this actor.</p>
+      <p>The <a target="_blank" rel="noopener" href="/actors/career-site-jobs-scraper/">NanoScrape Career Site Jobs Scraper</a> talks to 40 ATS platforms directly through their public JSON APIs. It's fast (HTTP-only, no browser), cheap ($1 per 1,000 jobs), and returns structured data with consistent field names within this actor.</p>
       <h3>Sample input: 8 F500 companies across 8 ATS platforms</h3>
       <div class="code-block"><button class="copy-btn" data-copy-target aria-label="Copy code">Copy</button><pre><code class="language-json">{
   "queries": [
@@ -497,7 +497,7 @@ Every F500 company gets a recommended scraper - 100% coverage attempted,
       <span class="step-number">STEP 2</span>
       <h2>Tier 2: LLM HTTP extraction (custom career sites)</h2>
       <p>About 103 F500 companies (Amazon, Walmart, Apple, Alphabet, Berkshire Hathaway, Exxon Mobil, Microsoft, Cardinal Health, and 95 more) don't use any commercial ATS. Their careers pages are hand-built with custom URL patterns, one-off HTML structures, and no JSON API. There is no way to write a stable HTML parser for every one of them - but an LLM can read any careers page and extract structured jobs on the fly.</p>
-      <p>That's what the <a target="_blank" rel="sponsored noopener" href="/actors/website-job-extractor/">NanoScrape Website Job Extractor</a> does. Feed it a website URL - it auto-discovers the careers page, gates on job-related keywords to avoid wasting LLM calls, sends the cleaned HTML to Gemini (or Groq or OpenRouter), and returns validated job records with confidence scores.</p>
+      <p>That's what the <a target="_blank" rel="noopener" href="/actors/website-job-extractor/">NanoScrape Website Job Extractor</a> does. Feed it a website URL - it auto-discovers the careers page, gates on job-related keywords to avoid wasting LLM calls, sends the cleaned HTML to Gemini (or Groq or OpenRouter), and returns validated job records with confidence scores.</p>
       <h3>Sample input: 8 F500 companies with custom careers pages</h3>
       <div class="code-block"><button class="copy-btn" data-copy-target aria-label="Copy code">Copy</button><pre><code class="language-json">{
   "companies": [
@@ -602,7 +602,7 @@ Every F500 company gets a recommended scraper - 100% coverage attempted,
       <span class="step-number">STEP 3</span>
       <h2>Tier 3: LLM browser fallback (JS-only sites)</h2>
       <p>Roughly 20% of F500 careers pages (101 companies) render jobs with JavaScript only - the initial HTML is an empty React or Vue shell. HTTP scraping returns zero jobs, but the page loads fine in a browser.</p>
-      <p>The HTTP extractor detects this automatically. If it sees a nearly-empty <code class="code-inline">&lt;div id="root"&gt;</code> or a <code class="code-inline">noscript</code> warning, it emits a sentinel row (<code class="code-inline">js_rendering_suspected: true</code>) instead of an empty result. With <code class="code-inline">enablePlaywrightFallback: true</code> (see Tier 2 input above), the HTTP actor spawns a <a target="_blank" rel="sponsored noopener" href="/actors/website-job-extractor-browser/">Website Job Extractor (Browser)</a> run for those flagged companies. You get complete data with zero manual intervention and the browser run ID is stored in the key-value store as <code class="code-inline">BROWSER_FALLBACK_RUN_ID</code>.</p>
+      <p>The HTTP extractor detects this automatically. If it sees a nearly-empty <code class="code-inline">&lt;div id="root"&gt;</code> or a <code class="code-inline">noscript</code> warning, it emits a sentinel row (<code class="code-inline">js_rendering_suspected: true</code>) instead of an empty result. With <code class="code-inline">enablePlaywrightFallback: true</code> (see Tier 2 input above), the HTTP actor spawns a <a target="_blank" rel="noopener" href="/actors/website-job-extractor-browser/">Website Job Extractor (Browser)</a> run for those flagged companies. You get complete data with zero manual intervention and the browser run ID is stored in the key-value store as <code class="code-inline">BROWSER_FALLBACK_RUN_ID</code>.</p>
       <h3>Why keep them separate at all?</h3>
       <ul>
         <li><strong>HTTP actor:</strong> ~128 MB memory, ~$0.014 per company. Runs on 77% of the F500 (Tier 1 + Tier 2 combined).</li>
