@@ -103,7 +103,7 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How much does the website-contact-extractor-browser cost?",
+          "name": "How much does the Website Contact Extractor (Browser) cost?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "$20.00 / 1,000 companies + $10.00 / 1,000 contacts, billed per result on Apify. Apify's $5/month free tier covers the first runs. No monthly subscription — you only pay for what you extract."
@@ -210,6 +210,8 @@
     .compare-table th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
     .compare-table td { color: var(--text); }
     .compare-table tr:hover td { background: var(--surface); }
+    .compare-table .ex { display: inline-block; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+    @media (max-width: 640px) { .compare-table .ex { max-width: 150px; } }
     .highlight { color: var(--accent); font-weight: 700; }
 
     @media (max-width: 480px) {
@@ -252,23 +254,56 @@
     </div>
     <h2 class="section-title">What you can scrape — 12 fields per result</h2>
     <table class="compare-table">
-      <tr><th>Field</th><th>Type</th><th>Group</th></tr>
-      <tr><td><code>company_id</code></td><td>string</td><td>Core</td></tr>
-      <tr><td><code>company_name</code></td><td>string</td><td>Core</td></tr>
-      <tr><td><code>website_url</code></td><td>string</td><td>Core</td></tr>
-      <tr><td><code>discovered_urls</code></td><td>object | null</td><td>Core</td></tr>
-      <tr><td><code>company_data</code></td><td>object</td><td>Company</td></tr>
-      <tr><td><code>scraped_at</code></td><td>string</td><td>Metadata</td></tr>
-      <tr><td><code>contacts</code></td><td>array</td><td>Other</td></tr>
-      <tr><td><code>metrics</code></td><td>object</td><td>Other</td></tr>
-      <tr><td><code>status</code></td><td>string</td><td>Other</td></tr>
-      <tr><td><code>browser_extraction</code></td><td>boolean</td><td>Other</td></tr>
-      <tr><td><code>extraction_mode</code></td><td>string</td><td>Other</td></tr>
-      <tr><td><code>error_message</code></td><td>string | null</td><td>Other</td></tr>
+      <tr><th>Field</th><th>Type</th><th>Example (illustrative)</th><th>Group</th></tr>
+      <tr><td><code>company_id</code></td><td>string</td><td><span class="ex" title="comp-123">comp-123</span></td><td>Core</td></tr>
+      <tr><td><code>company_name</code></td><td>string</td><td><span class="ex" title="Example GmbH">Example GmbH</span></td><td>Core</td></tr>
+      <tr><td><code>website_url</code></td><td>string</td><td><span class="ex" title="https://example.com">https://example.com</span></td><td>Core</td></tr>
+      <tr><td><code>discovered_urls</code></td><td>object | null</td><td><span class="ex" title="{&quot;team_page_url&quot;: &quot;https://example.com/team&quot;, &quot;contact_page_url&quot;: &quot;https://example.com/contact&quot;}"><code>{"team_page_url": "https://example.com/team", "contact_page_url": "https://examp</code></span></td><td>Core</td></tr>
+      <tr><td><code>company_data</code></td><td>object</td><td><span class="ex" title="{&quot;general_email&quot;: null, &quot;general_phone&quot;: null, &quot;address&quot;: &quot;Musterstr. 1, 10115 Berlin&quot;}"><code>{"general_email": null, "general_phone": null, "address": "Musterstr. 1, 10115 B</code></span></td><td>Company</td></tr>
+      <tr><td><code>scraped_at</code></td><td>string</td><td><span class="ex" title="2026-04-20T10:30:00Z">2026-04-20T10:30:00Z</span></td><td>Metadata</td></tr>
+      <tr><td><code>contacts</code></td><td>array</td><td><span class="ex" title="[{&quot;name&quot;: &quot;Max Mustermann&quot;, &quot;position&quot;: &quot;CEO&quot;, &quot;email&quot;: null, &quot;phone&quot;: null}]"><code>[{"name": "Max Mustermann", "position": "CEO", "email": null, "phone": null}]</code></span></td><td>Other</td></tr>
+      <tr><td><code>metrics</code></td><td>object</td><td><span class="ex" title="{&quot;pages_crawled&quot;: 8, &quot;llm_calls&quot;: 3, &quot;processing_time_ms&quot;: 15000}"><code>{"pages_crawled": 8, "llm_calls": 3, "processing_time_ms": 15000}</code></span></td><td>Other</td></tr>
+      <tr><td><code>status</code></td><td>string</td><td><span class="ex" title="success">success</span></td><td>Other</td></tr>
+      <tr><td><code>browser_extraction</code></td><td>boolean</td><td><code>true</code></td><td>Other</td></tr>
+      <tr><td><code>extraction_mode</code></td><td>string</td><td><span class="ex" title="no_llm">no_llm</span></td><td>Other</td></tr>
+      <tr><td><code>error_message</code></td><td>string | null</td><td>—</td><td>Other</td></tr>
     </table>
     <h2 class="section-title">Input example — showcase (full detail)</h2>
     <div class="code-block"><button class="copy-btn" data-copy-target aria-label="Copy code">Copy</button><pre><code class="language-json">{
   &quot;includeContactData&quot;: true
+}</code></pre></div>
+    <h2 class="section-title">Output example — illustrative item from the dataset schema (example data, not from a current run)</h2>
+    <div class="code-block"><button class="copy-btn" data-copy-target aria-label="Copy code">Copy</button><pre><code class="language-json">{
+  &quot;company_id&quot;: &quot;comp-123&quot;,
+  &quot;company_name&quot;: &quot;Example GmbH&quot;,
+  &quot;website_url&quot;: &quot;https://example.com&quot;,
+  &quot;contacts&quot;: [
+    {
+      &quot;name&quot;: &quot;Max Mustermann&quot;,
+      &quot;position&quot;: &quot;CEO&quot;,
+      &quot;email&quot;: null,
+      &quot;phone&quot;: null
+    }
+  ],
+  &quot;company_data&quot;: {
+    &quot;general_email&quot;: null,
+    &quot;general_phone&quot;: null,
+    &quot;address&quot;: &quot;Musterstr. 1, 10115 Berlin&quot;
+  },
+  &quot;discovered_urls&quot;: {
+    &quot;team_page_url&quot;: &quot;https://example.com/team&quot;,
+    &quot;contact_page_url&quot;: &quot;https://example.com/contact&quot;
+  },
+  &quot;metrics&quot;: {
+    &quot;pages_crawled&quot;: 8,
+    &quot;llm_calls&quot;: 3,
+    &quot;processing_time_ms&quot;: 15000
+  },
+  &quot;status&quot;: &quot;success&quot;,
+  &quot;browser_extraction&quot;: true,
+  &quot;extraction_mode&quot;: &quot;no_llm&quot;,
+  &quot;error_message&quot;: null,
+  &quot;scraped_at&quot;: &quot;2026-04-20T10:30:00Z&quot;
 }</code></pre></div>
     <h2 class="section-title">Cost math</h2>
     <p>Priced at <strong>$0.0200</strong> per company processed (browser). 10 companies processed (browser) ≈ $0.20, 100 ≈ $2.00, 1,000 ≈ $20.00. The first runs land inside Apify's $5/mo free-tier credit — pay only for what you extract, no monthly subscription.</p>
@@ -397,7 +432,7 @@ List&lt;Map&lt;String,Object&gt;&gt; items = client.dataset(run.getDefaultDatase
     </div>
     <h2 class="section-title">FAQ</h2>
     <div class="faq">
-      <details><summary>How much does the website-contact-extractor-browser cost?</summary><p>$20.00 / 1,000 companies + $10.00 / 1,000 contacts, billed per result on Apify. Apify's $5/month free tier covers the first runs. No monthly subscription — you only pay for what you extract.</p></details>
+      <details><summary>How much does the Website Contact Extractor (Browser) cost?</summary><p>$20.00 / 1,000 companies + $10.00 / 1,000 contacts, billed per result on Apify. Apify's $5/month free tier covers the first runs. No monthly subscription — you only pay for what you extract.</p></details>
       <details><summary>What fields does it return?</summary><p>12 fields per result. Full field catalog is listed in the 'What you can scrape' table above — includes core identifiers, descriptive text, dates, and any category-specific data.</p></details>
       <details><summary>Is scraping this site legal?</summary><p>Scraping publicly available data is generally permitted in most jurisdictions, but GDPR applies to any personal data you collect. Review your local rules and consult a lawyer for commercial use.</p></details>
       <details><summary>How fresh is the data?</summary><p>Every run pulls live data at execution time. Set up a schedule (daily/hourly/weekly cron) in the Apify console to keep your dataset current automatically.</p></details>
