@@ -114,7 +114,7 @@
           "name": "What fields does it return?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "34 fields per result. Full field catalog is listed in the 'What you can scrape' table above — includes core identifiers, descriptive text, dates, and any category-specific data."
+            "text": "40 fields per result. Full field catalog is listed in the 'What you can scrape' table above — includes core identifiers, descriptive text, dates, and any category-specific data."
           }
         },
         {
@@ -248,7 +248,7 @@
 
   <div class="detail">
     <h1>Amazon Search Scraper: Products, Prices &amp; Ranks · 20 Markets</h1>
-    <p class="direct-answer">The NanoScrape Amazon Search Scraper is an Apify actor that extracts product listings and prices from amazon.com. It returns 34 fields per result including title, asin, url, marketplace, searchQuery, priced at $2/1k results, with no API key or monthly subscription required.</p>
+    <p class="direct-answer">The NanoScrape Amazon Search Scraper is an Apify actor that extracts product listings and prices from amazon.com. It returns 40 fields per result including title, asin, url, marketplace, searchQuery, priced at $2/1k results, with no API key or monthly subscription required.</p>
     <p class="lead">Extract Amazon products from search results by keyword or search URL in 20 marketplaces: ASIN, title, price, list price, rating, reviews, sponsored, Prime, Best Seller and Amazon's Choice flags, delivery promise, coupon and position on the page. <a href="https://www.amazon.com/s" target="_blank" rel="noopener">(source platform)</a></p>
 
     <div class="ctas">
@@ -260,7 +260,7 @@
       <div class="spec"><div class="label">Proxy</div><div class="value">Datacenter (residential fallback when blocked)</div></div>
       <div class="spec"><div class="label">Coverage</div><div class="value">GLOBAL</div></div>
     </div>
-    <h2 class="section-title">What you can scrape — 34 fields per result</h2>
+    <h2 class="section-title">What you can scrape — 40 fields per result</h2>
     <table class="compare-table">
       <tr><th>Field</th><th>Type</th><th>Example</th><th>Group</th><th>Fill %</th></tr>
       <tr><td><code>title</code></td><td>string | null</td><td><span class="ex" title="Echo Dot (Version 2022) | Smarter WLAN- und Bluetooth-Lautsprecher und gigantischem, sattem Klang | Anthrazit, mit Alexa+ Early Access">Echo Dot (Version 2022) | Smarter WLAN- und Bluetooth-Lautsprecher und gigantischem, sa...</span></td><td>Core</td><td>100%</td></tr>
@@ -276,6 +276,7 @@
       <tr><td><code>page</code></td><td>integer</td><td><code>1</code></td><td>Other</td><td>100%</td></tr>
       <tr><td><code>positionOnPage</code></td><td>integer</td><td><code>1</code></td><td>Other</td><td>100%</td></tr>
       <tr><td><code>positionOverall</code></td><td>integer</td><td><code>1</code></td><td>Other</td><td>100%</td></tr>
+      <tr><td><code>organicRank</code></td><td>integer | null</td><td>—</td><td>Other</td><td>—</td></tr>
       <tr><td><code>isSponsored</code></td><td>boolean | null</td><td><code>false</code></td><td>Other</td><td>100%</td></tr>
       <tr><td><code>isAmazonChoice</code></td><td>boolean | null</td><td><code>true</code></td><td>Other</td><td>100%</td></tr>
       <tr><td><code>isBestSeller</code></td><td>boolean | null</td><td><code>false</code></td><td>Other</td><td>100%</td></tr>
@@ -294,6 +295,11 @@
       <tr><td><code>couponText</code></td><td>string | null</td><td>—</td><td>Other</td><td>—</td></tr>
       <tr><td><code>prevPurchased</code></td><td>boolean | null</td><td><code>true</code></td><td>Other</td><td>100%</td></tr>
       <tr><td><code>purchaseVolumeText</code></td><td>string | null</td><td><span class="ex" title="5000+ Mal im letzten Monat gekauft">5000+ Mal im letzten Monat gekauft</span></td><td>Other</td><td>80%</td></tr>
+      <tr><td><code>boughtPastMonth</code></td><td>integer | null</td><td>—</td><td>Other</td><td>—</td></tr>
+      <tr><td><code>discountPercent</code></td><td>integer | null</td><td>—</td><td>Other</td><td>—</td></tr>
+      <tr><td><code>deal</code></td><td>boolean | null</td><td>—</td><td>Other</td><td>—</td></tr>
+      <tr><td><code>dealText</code></td><td>string | null</td><td>—</td><td>Other</td><td>—</td></tr>
+      <tr><td><code>stockText</code></td><td>string | null</td><td>—</td><td>Other</td><td>—</td></tr>
       <tr><td><code>variantHint</code></td><td>string | null</td><td>—</td><td>Other</td><td>—</td></tr>
       <tr><td><code>bestSellerCategory</code></td><td>string | null</td><td>—</td><td>Other</td><td>40%</td></tr>
       <tr><td><code>input</code></td><td>object | null</td><td><span class="ex" title="{&quot;country&quot;: &quot;DE&quot;, &quot;includeSponsored&quot;: true, &quot;language&quot;: &quot;AUTO&quot;, &quot;maxPages&quot;: 1, &quot;maxPrice&quot;: 0, &quot;maxResults&quot;: 0, &quot;maxResultsPerQuery&quot;: 16, &quot;minPrice&quot;: 0, &quot;minStars&quot;: 0, &quot;primeOnly&quot;: false, &quot;sortBy&quot;: &quot;relevance&quot;}"><code>{"country": "DE", "includeSponsored": true, "language": "AUTO", "maxPages": 1, "</code></span></td><td>Other</td><td>100%</td></tr>
@@ -505,7 +511,7 @@ List&lt;Map&lt;String,Object&gt;&gt; items = client.dataset(run.getDefaultDatase
     <h2 class="section-title">FAQ</h2>
     <div class="faq">
       <details><summary>How much does the Amazon Search Scraper cost?</summary><p>$2.00 / 1,000 results, billed per result on Apify. Apify's $5/month free tier covers the first runs. No monthly subscription — you only pay for what you extract.</p></details>
-      <details><summary>What fields does it return?</summary><p>34 fields per result. Full field catalog is listed in the 'What you can scrape' table above — includes core identifiers, descriptive text, dates, and any category-specific data.</p></details>
+      <details><summary>What fields does it return?</summary><p>40 fields per result. Full field catalog is listed in the 'What you can scrape' table above — includes core identifiers, descriptive text, dates, and any category-specific data.</p></details>
       <details><summary>Is scraping this site legal?</summary><p>Scraping publicly available data is generally permitted in most jurisdictions, but GDPR applies to any personal data you collect. Review your local rules and consult a lawyer for commercial use.</p></details>
       <details><summary>Do I need an API key from the source platform?</summary><p>No. This actor reads public pages over HTTP with datacenter proxies, switching to residential proxies only when a request is blocked. No API key, no OAuth, no rate-limit management on your side.</p></details>
       <details><summary>How fresh is the data?</summary><p>Every run pulls live data at execution time. Set up a schedule (daily/hourly/weekly cron) in the Apify console to keep your dataset current automatically.</p></details>
