@@ -289,7 +289,7 @@
     <nav class="breadcrumb"><a href="/">NanoScrape</a> &rsaquo; <a href="/tutorials/">Tutorials</a> &rsaquo; Scrape Instagram Follower Counts</nav>
 
     <h1>How to Scrape Instagram Follower Counts Without the Instagram API</h1>
-    <p class="lead">Supply a list of Instagram handles and get back follower counts, following counts, post totals, verification badges, and business category for each account. Set <code class="code-inline">maxPostsPerProfile</code> to <code class="code-inline">0</code> to skip post fetching entirely and make each run faster. HTTP-only, no login, no API key. About $5 per 1,000 profiles.</p>
+    <p class="lead">Supply a list of Instagram handles and get back follower counts, following counts, post totals, and verification badges for each account. Set <code class="code-inline">maxPostsPerProfile</code> to <code class="code-inline">0</code> to skip post fetching entirely and make each run faster. HTTP-only, no login, no API key. About $5 per 1,000 profiles.</p>
 
     <figure>
       <img src="assets/01-instagram-followers-scraper-dataset-table.png" alt="Apify dataset table showing Instagram accounts with columns for username, follower count, following count, post count, and verification status" loading="lazy" width="3840" height="2160">
@@ -325,9 +325,9 @@
     </div>
 
     <h2 id="who-this-is-for">Who this is for</h2>
-    <p>This guide covers one specific task: pulling follower counts, following counts, post totals, verification status, and business category for a list of public Instagram accounts in one automated batch. It is not about extracting post content or captions.</p>
+    <p>This guide covers one specific task: pulling follower counts, following counts, post totals, and verification status for a list of public Instagram accounts in one automated batch. It is not about extracting post content or captions.</p>
     <ul>
-        <li><strong>Influencer marketers</strong> who need to vet dozens of creator accounts before a campaign: check follower counts, verify the blue badge, confirm the account is public and business-categorized.</li>
+        <li><strong>Influencer marketers</strong> who need to vet dozens of creator accounts before a campaign: check follower counts, verify the blue badge and confirm the account is public.</li>
         <li><strong>Competitive researchers</strong> tracking a set of brand or creator accounts weekly: schedule a recurring run and see how follower counts move after product launches or campaigns.</li>
         <li><strong>Agencies and data teams</strong> building dashboards or CRM enrichment pipelines: pull structured profile stats for any handle in bulk and load them into a spreadsheet or database.</li>
       </ul>
@@ -343,8 +343,8 @@
         <li><code class="code-inline">post_count</code>: total posts on the profile</li>
         <li><code class="code-inline">is_verified</code>: <code class="code-inline">true</code> when the account has the blue checkmark</li>
         <li><code class="code-inline">is_private</code>: <code class="code-inline">true</code> for private accounts. Follower counts are still returned; post details are not.</li>
-        <li><code class="code-inline">is_business_account</code>: <code class="code-inline">true</code> for creator or business profiles</li>
-        <li><code class="code-inline">category_name</code>: the business category label the account owner set, e.g. "Retail Company" or "Musician/Band"</li>
+        <li><code class="code-inline">is_business_account</code>: <code class="code-inline">true</code> for business profiles; usually null</li>
+        <li><code class="code-inline">category_name</code>: the business category label; usually null</li>
         <li><code class="code-inline">biography</code> and <code class="code-inline">website</code>: the bio text and any external link</li>
       </ul>
     <p>Here is what a real result looks like from a run we performed on 2026-08-03:</p>
@@ -359,8 +359,8 @@
   "post_count": 4865,
   "is_verified": true,
   "is_private": false,
-  "is_business_account": true,
-  "category_name": "Science, Technology &amp; Engineering",
+  "is_business_account": null,
+  "category_name": null,
   "profile_url": "https://www.instagram.com/nasa/",
   "scraped_at": "2026-08-03T05:43:57.083Z",
   "posts": []
