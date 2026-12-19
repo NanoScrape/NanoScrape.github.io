@@ -83,12 +83,12 @@
     {
       "@type": "Question",
       "name": "What data do I get from StepStone?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Title, employer, location, federal state (Bundesland), employment type, salary (when stated), publication date, a link to the original ad and, with includeJobDetails, the full text, requirements, benefits, industry and employer details. Which fields are filled depends on the individual ad." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Title, employer, location, federal state (Bundesland), employment type, salary (when stated), StepStone's salary estimate (with details on), publication date, a link to the original ad and, with includeJobDetails, the full text, requirements, benefits, industry and employer details. Which fields are filled depends on the individual ad." }
     },
     {
       "@type": "Question",
       "name": "Why is the salary field empty for most listings?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Because most German job ads do not state a salary. In the example run with 249 listings for electricians in Berlin, only 5 had a salary." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Because most German job ads do not state a salary. In the example run with 249 listings for electricians in Berlin, only 5 stated a salary. With includeJobDetails on, StepStone's own estimate (predicted_salary_* fields) is there on about 4 in 5 jobs, kept separate from the employer's figure." }
     },
     {
       "@type": "Question",
@@ -253,6 +253,7 @@
     <ul>
       <li><strong>Title, employer and location</strong>, plus the federal state (Bundesland), postcode and every location named in the ad.</li>
       <li><strong>Salary</strong>, when the employer states one, as text and as numbers.</li>
+      <li><strong>Salary estimate</strong>: StepStone's own estimate on about 4 in 5 jobs (with <code class="code-inline">includeJobDetails</code> on), in separate fields. It is never mixed into the employer's salary.</li>
       <li><strong>Publication date</strong> and a link to the original ad.</li>
       <li><strong>With details:</strong> full text, requirements, benefits, industry and employer information (website, address, size).</li>
     </ul>
@@ -272,6 +273,8 @@
         <tr><td><code class="code-inline">salary_text</code></td><td>Text</td><td>Salary as written in the ad</td></tr>
         <tr><td><code class="code-inline">salary_min / salary_max</code></td><td>Number</td><td>Salary as numbers</td></tr>
         <tr><td><code class="code-inline">salary_currency / salary_period</code></td><td>Text</td><td>Currency and period (yearly, monthly or hourly)</td></tr>
+        <tr><td><code class="code-inline">predicted_salary_min / predicted_salary_max</code></td><td>Number</td><td>StepStone's salary estimate (with details on)</td></tr>
+        <tr><td><code class="code-inline">predicted_salary_currency / predicted_salary_period</code></td><td>Text</td><td>Currency and period of the estimate (yearly or monthly)</td></tr>
         <tr><td><code class="code-inline">industry</code></td><td>Text</td><td>Industry or field of the ad</td></tr>
         <tr><td><code class="code-inline">description_snippet / description_full / description_md</code></td><td>Text</td><td>Short preview, full text and Markdown version</td></tr>
         <tr><td><code class="code-inline">requirements / company_benefits</code></td><td>List</td><td>Requirements (the "Ihr Profil" section) and benefits</td></tr>
@@ -285,7 +288,7 @@
         </tbody>
       </table></div>
       <style>.ftable td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top}</style>
-    <div class="callout"><strong>Not every field is always filled.</strong> Salary, contact person and application email appear in only some listings. In the example below, 5 of 249 listings stated a salary.</div>
+    <div class="callout"><strong>Not every field is always filled.</strong> Salary, contact person and application email appear in only some listings. In the example below, 5 of 249 listings stated a salary. StepStone's own estimate is there on about 4 in 5 jobs (with details on).</div>
 
     <h2 id="example-electricians-berlin">Example: who is hiring electricians in Berlin?</h2>
     <p>For recruiters and staffing agencies placing candidates in Germany, the first question is often which companies are hiring in a given region and trade right now. We ran the Actor once locally (21 October 2026) with the search term "Elektriker" (German for electrician), Berlin with a 25 km radius, newest listings first. The result:</p>
@@ -293,7 +296,7 @@
       <li><strong>249 job listings from 88 companies.</strong></li>
       <li><strong>245 of them</strong> were published between 18 and 21 October 2026, so the list mostly shows what has just been advertised.</li>
       <li><strong>Largest employer:</strong> Tesla Manufacturing Brandenburg SE with 122 listings, almost half of all hits. Counting by company shows quickly when one employer dominates a list.</li>
-      <li><strong>Only 5 listings</strong> stated a salary, so this search is not enough for salary benchmarking.</li>
+      <li><strong>Only 5 listings</strong> stated a salary themselves. For a rough comparison, turn on <code class="code-inline">includeJobDetails</code>: StepStone's own estimate (<code class="code-inline">predicted_salary_min</code>/<code class="code-inline">max</code>) is there on about 4 in 5 jobs. It is an estimate, not the employer's figure.</li>
     </ul>
     <p>The input for this search looks like this:</p>
     <div class="code-block"><button class="copy-btn" data-copy-target aria-label="Copy code">Copy</button><pre><code class="language-json">{
@@ -382,7 +385,7 @@ At the end, tell me how many listings in total, from how many companies, and how
       <li><strong>Sorting</strong> (<code class="code-inline">sortBy</code>) and <strong>volume</strong> (<code class="code-inline">maxResultsPerQuery</code>, <code class="code-inline">maxResults</code>, <code class="code-inline">maxPagesFetched</code>).</li>
       <li><strong>Your own search links</strong> (<code class="code-inline">searchUrls</code>): search on stepstone.de with all the filters you need and paste the address of the results page. <strong>Single listings</strong> (<code class="code-inline">directUrls</code>) can be fetched on purpose, for example to check whether they are still online.</li>
     </ul>
-    <p>There is no salary filter. Do that afterwards in the table with <code class="code-inline">salary_min</code> and <code class="code-inline">salary_max</code>.</p>
+    <p>There is no salary filter. Do that afterwards in the table with <code class="code-inline">salary_min</code> and <code class="code-inline">salary_max</code> (employer figure), or <code class="code-inline">predicted_salary_min</code> and <code class="code-inline">predicted_salary_max</code> (StepStone's estimate).</p>
 
     <h2 id="api">Fetch by API and on a schedule</h2>
     <p>You can also call the Actor from your own scripts, n8n or Make. This call starts a run and returns the results directly (Apify endpoint <code class="code-inline">run-sync-get-dataset-items</code>):</p>
@@ -421,11 +424,11 @@ At the end, tell me how many listings in total, from how many companies, and how
       </details>
       <details>
         <summary>What data do I get from StepStone?</summary>
-        <p>Title, employer, location, federal state (Bundesland), employment type, salary (when stated), publication date, a link to the original ad and, with includeJobDetails, the full text, requirements, benefits, industry and employer details. Which fields are filled depends on the individual ad.</p>
+        <p>Title, employer, location, federal state (Bundesland), employment type, salary (when stated), StepStone's salary estimate (with details on), publication date, a link to the original ad and, with includeJobDetails, the full text, requirements, benefits, industry and employer details. Which fields are filled depends on the individual ad.</p>
       </details>
       <details>
         <summary>Why is the salary field empty for most listings?</summary>
-        <p>Because most German job ads do not state a salary. In the example run with 249 listings for electricians in Berlin, only 5 had a salary.</p>
+        <p>Because most German job ads do not state a salary. In the example run with 249 listings for electricians in Berlin, only 5 stated a salary. With includeJobDetails on, StepStone's own estimate (predicted_salary_* fields) is there on about 4 in 5 jobs, kept separate from the employer's figure.</p>
       </details>
       <details>
         <summary>How do I get only new listings?</summary>

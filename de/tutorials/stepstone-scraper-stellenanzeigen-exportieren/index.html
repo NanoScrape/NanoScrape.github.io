@@ -112,7 +112,7 @@
       "name": "Welche Daten bekomme ich von StepStone?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Titel, Arbeitgeber, Ort, Bundesland, Beschäftigungsart, Gehalt (wenn angegeben), Veröffentlichungsdatum, Link zur Originalanzeige und mit includeJobDetails auch Volltext, Anforderungen, Benefits, Branche und Firmenangaben. Welche Felder gefüllt sind, hängt von der einzelnen Anzeige ab."
+        "text": "Titel, Arbeitgeber, Ort, Bundesland, Beschäftigungsart, Gehalt (wenn angegeben), Gehaltsschätzung von StepStone (mit Details), Veröffentlichungsdatum, Link zur Originalanzeige und mit includeJobDetails auch Volltext, Anforderungen, Benefits, Branche und Firmenangaben. Welche Felder gefüllt sind, hängt von der einzelnen Anzeige ab."
       }
     },
     {
@@ -120,7 +120,7 @@
       "name": "Warum ist das Gehaltsfeld bei den meisten Anzeigen leer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Weil die meisten Anzeigen kein Gehalt nennen. Im Beispiellauf mit 249 Anzeigen für Elektriker in Berlin hatten nur 5 eine Gehaltsangabe."
+        "text": "Weil die meisten Anzeigen kein Gehalt nennen. Im Beispiellauf mit 249 Anzeigen für Elektriker in Berlin nannten nur 5 ein Gehalt. Mit includeJobDetails liefert der Scraper bei etwa 4 von 5 Anzeigen StepStones eigene Schätzung (Felder predicted_salary_*), getrennt von der Angabe des Arbeitgebers."
       }
     },
     {
@@ -297,6 +297,7 @@
     <ul>
       <li><strong>Titel, Arbeitgeber und Ort</strong>, dazu Bundesland, Postleitzahl und alle Orte, die in der Anzeige stehen.</li>
       <li><strong>Gehalt</strong>, wenn der Arbeitgeber eines nennt, als Text und als Zahl.</li>
+      <li><strong>Gehaltsschätzung</strong>: StepStones eigene Schätzung bei etwa 4 von 5 Anzeigen (mit <code class="code-inline">includeJobDetails</code>), in eigenen Feldern. Sie wird nie mit dem Gehalt des Arbeitgebers vermischt.</li>
       <li><strong>Veröffentlichungsdatum</strong> und Link zur Originalanzeige.</li>
       <li><strong>Mit Details:</strong> Volltext, Anforderungen, Benefits, Branche und Angaben zum Arbeitgeber (Website, Adresse, Größe).</li>
     </ul>
@@ -316,6 +317,8 @@
         <tr><td><code class="code-inline">salary_text</code></td><td>Text</td><td>Gehalt, wie es in der Anzeige steht</td></tr>
         <tr><td><code class="code-inline">salary_min / salary_max</code></td><td>Zahl</td><td>Gehalt als Zahl</td></tr>
         <tr><td><code class="code-inline">salary_currency / salary_period</code></td><td>Text</td><td>Währung und Zeitraum (yearly, monthly oder hourly)</td></tr>
+        <tr><td><code class="code-inline">predicted_salary_min / predicted_salary_max</code></td><td>Zahl</td><td>Gehaltsschätzung von StepStone (mit Details)</td></tr>
+        <tr><td><code class="code-inline">predicted_salary_currency / predicted_salary_period</code></td><td>Text</td><td>Währung und Zeitraum der Schätzung (yearly oder monthly)</td></tr>
         <tr><td><code class="code-inline">industry</code></td><td>Text</td><td>Branche bzw. Fachgebiet der Anzeige</td></tr>
         <tr><td><code class="code-inline">description_snippet / description_full / description_md</code></td><td>Text</td><td>Kurzvorschau, Volltext und Markdown-Fassung</td></tr>
         <tr><td><code class="code-inline">requirements / company_benefits</code></td><td>Liste</td><td>Anforderungen (Ihr Profil) und Benefits</td></tr>
@@ -329,7 +332,7 @@
         </tbody>
       </table></div>
       <style>.ftable td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top}</style>
-    <div class="callout"><strong>Nicht jedes Feld ist immer gefüllt.</strong> Gehalt, Ansprechperson und Bewerbungs-E-Mail stehen nur in einem Teil der Anzeigen. Das Gehalt war im Beispiel unten bei 5 von 249 Anzeigen angegeben.</div>
+    <div class="callout"><strong>Nicht jedes Feld ist immer gefüllt.</strong> Gehalt, Ansprechperson und Bewerbungs-E-Mail stehen nur in einem Teil der Anzeigen. Das Gehalt war im Beispiel unten bei 5 von 249 Anzeigen angegeben. StepStones eigene Schätzung gibt es bei etwa 4 von 5 Anzeigen (mit Details).</div>
 
     <h2 id="beispiel-elektriker-berlin">Beispiel: Wer stellt gerade Elektriker in Berlin ein?</h2>
     <p>Für Recruiter und Personalagenturen ist die erste Frage oft: Welche Firmen suchen gerade in meiner Region und meinem Berufsfeld? Wir haben dafür den Actor einmal lokal laufen lassen (21. Oktober 2026): Suchbegriff &bdquo;Elektriker&ldquo;, Berlin und 25 km Umkreis, neueste Anzeigen zuerst. Das Ergebnis:</p>
@@ -337,7 +340,7 @@
       <li><strong>249 Stellenanzeigen von 88 Firmen.</strong></li>
       <li><strong>245 davon</strong> wurden zwischen dem 18. und 21. Oktober 2026 veröffentlicht. Die Liste zeigt also vor allem, was gerade neu ausgeschrieben ist.</li>
       <li><strong>Größter Arbeitgeber:</strong> Tesla Manufacturing Brandenburg SE mit 122 Anzeigen, das ist knapp die Hälfte aller Treffer. Wer nach Firmen zählt, sieht so schnell, dass ein Arbeitgeber die Liste dominiert.</li>
-      <li><strong>Nur 5 Anzeigen</strong> hatten eine Gehaltsangabe. Für Gehaltsvergleiche reicht diese Suche daher nicht.</li>
+      <li><strong>Nur 5 Anzeigen</strong> nannten selbst ein Gehalt. Für einen groben Vergleich schalte <code class="code-inline">includeJobDetails</code> ein: StepStones eigene Schätzung (<code class="code-inline">predicted_salary_min</code>/<code class="code-inline">max</code>) gibt es bei etwa 4 von 5 Anzeigen. Das ist eine Schätzung, nicht die Angabe des Arbeitgebers.</li>
     </ul>
     <p>Die Eingabe für diese Suche sieht so aus:</p>
     <div class="code-block"><button class="copy-btn" data-copy-target aria-label="Code kopieren">Kopieren</button><pre><code class="language-json">{
@@ -479,7 +482,7 @@ Gib mir eine Tabelle mit Firma und Anzahl Anzeigen, sortiert nach Anzahl absteig
       <li><strong>Sortierung</strong> (<code class="code-inline">sortBy</code>) und <strong>Mengen</strong> (<code class="code-inline">maxResultsPerQuery</code>, <code class="code-inline">maxResults</code>, <code class="code-inline">maxPagesFetched</code>).</li>
       <li><strong>Eigene Such-Links</strong> (<code class="code-inline">searchUrls</code>): Du suchst auf stepstone.de mit allen Filtern, die du brauchst, und fügst die Adresse der Ergebnisseite ein. <strong>Einzelne Anzeigen</strong> (<code class="code-inline">directUrls</code>) rufst du gezielt ab, zum Beispiel um zu prüfen, ob sie noch online sind.</li>
     </ul>
-    <p>Einen Filter nach Gehalt gibt es nicht. Das erledigst du danach in der Tabelle mit <code class="code-inline">salary_min</code> und <code class="code-inline">salary_max</code>.</p>
+    <p>Einen Filter nach Gehalt gibt es nicht. Das erledigst du danach in der Tabelle mit <code class="code-inline">salary_min</code> und <code class="code-inline">salary_max</code> (Angabe des Arbeitgebers) oder <code class="code-inline">predicted_salary_min</code> und <code class="code-inline">predicted_salary_max</code> (Schätzung von StepStone).</p>
 
     <h2 id="api">Per API und automatisch abrufen</h2>
     <p>Du kannst den Actor auch aus eigenen Skripten, n8n oder Make aufrufen. Dieser Aufruf startet einen Lauf und gibt die Ergebnisse direkt zurück (Apify-Endpunkt <code class="code-inline">run-sync-get-dataset-items</code>):</p>
@@ -518,11 +521,11 @@ Gib mir eine Tabelle mit Firma und Anzahl Anzeigen, sortiert nach Anzahl absteig
       </details>
       <details>
         <summary>Welche Daten bekomme ich von StepStone?</summary>
-        <p>Titel, Arbeitgeber, Ort, Bundesland, Beschäftigungsart, Gehalt (wenn angegeben), Veröffentlichungsdatum, Link zur Originalanzeige und mit includeJobDetails auch Volltext, Anforderungen, Benefits, Branche und Firmenangaben. Welche Felder gefüllt sind, hängt von der einzelnen Anzeige ab.</p>
+        <p>Titel, Arbeitgeber, Ort, Bundesland, Beschäftigungsart, Gehalt (wenn angegeben), Gehaltsschätzung von StepStone (mit Details), Veröffentlichungsdatum, Link zur Originalanzeige und mit includeJobDetails auch Volltext, Anforderungen, Benefits, Branche und Firmenangaben. Welche Felder gefüllt sind, hängt von der einzelnen Anzeige ab.</p>
       </details>
       <details>
         <summary>Warum ist das Gehaltsfeld bei den meisten Anzeigen leer?</summary>
-        <p>Weil die meisten Anzeigen kein Gehalt nennen. Im Beispiellauf mit 249 Anzeigen für Elektriker in Berlin hatten nur 5 eine Gehaltsangabe.</p>
+        <p>Weil die meisten Anzeigen kein Gehalt nennen. Im Beispiellauf mit 249 Anzeigen für Elektriker in Berlin nannten nur 5 ein Gehalt. Mit includeJobDetails liefert der Scraper bei etwa 4 von 5 Anzeigen StepStones eigene Schätzung (Felder predicted_salary_*), getrennt von der Angabe des Arbeitgebers.</p>
       </details>
       <details>
         <summary>Wie bekomme ich nur neue Anzeigen?</summary>
