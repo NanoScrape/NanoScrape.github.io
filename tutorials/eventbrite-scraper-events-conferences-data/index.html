@@ -137,7 +137,7 @@
       "name": "Why are some price or organizer fields empty?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Price, currency, is_free and organizer fields need includeDetails to be true (the default). Even then some events publish no price: 9 of 100 in our test run."
+        "text": "Price, currency, is_free and the organizer come with every event, even with includeDetails off. Some events publish no price: 9 of 100 in our test run."
       }
     },
     {
@@ -303,7 +303,7 @@
     <nav class="breadcrumb"><a href="/">NanoScrape</a> &rsaquo; <a href="/tutorials/">Tutorials</a> &rsaquo; Eventbrite Scraper</nav>
 
     <h1>How to Scrape Eventbrite Events and Conference Data</h1>
-    <p class="lead">Pull event listings from any Eventbrite search: titles, dates, venues, ticket prices, organizer profiles and GPS coordinates, without a browser or an API key. The actor pages through Eventbrite search results and fetches each event's detail page for price and organizer data. About $0.003 per event on the free tier.</p>
+    <p class="lead">Pull event listings from any Eventbrite search: titles, dates, venues, ticket prices, organizer profiles and GPS coordinates, without a browser or an API key. The actor pages through Eventbrite search results; price and organizer come with every event, and the detail pages add the description, FAQ, performers and refund policy. About $0.003 per event on the free tier.</p>
 
     <div class="meta-row">
       <div class="meta-item"><strong>Difficulty:</strong> Beginner</div>
@@ -380,7 +380,7 @@
         <li><code class="code-inline">timezone</code>: IANA timezone string, for example <code class="code-inline">Europe/Berlin</code>.</li>
         <li><code class="code-inline">url</code>: direct Eventbrite link to the event.</li>
         <li><code class="code-inline">image_url</code>: event banner image URL.</li>
-        <li><code class="code-inline">is_free</code>: boolean, true when the event has no ticket price.</li>
+        <li><code class="code-inline">is_free</code>: boolean, true when the cheapest ticket costs 0 (paid tiers can still exist).</li>
         <li><code class="code-inline">is_online</code>: boolean, true for virtual events.</li>
         <li><code class="code-inline">price</code>: ticket price as a string, or a range such as <code class="code-inline">99.0 - 199.0</code> when an event has several ticket types.</li>
         <li><code class="code-inline">currency</code>: ISO 4217 currency code.</li>
@@ -396,7 +396,7 @@
         <li><code class="code-inline">source_url</code>: the Eventbrite search page this event was found on.</li>
         <li><code class="code-inline">scraped_at</code>: ISO 8601 timestamp of the scrape.</li>
       </ul>
-    <div class="callout tip"><strong>Speed vs. detail:</strong> Set <code class="code-inline">includeDetails: false</code> to skip each event's detail page. You then get no <code class="code-inline">price</code>, <code class="code-inline">currency</code>, <code class="code-inline">is_free</code> or <code class="code-inline">organizer_*</code> fields, but the run is much faster. With details on, our 100-event test run took about 7 minutes.</div>
+    <div class="callout tip"><strong>Speed vs. detail:</strong> Set <code class="code-inline">includeDetails: false</code> to skip each event's detail page. You still get price, currency, <code class="code-inline">is_free</code> and the organizer; you lose the description, FAQ, performers, refund policy and contacts, but the run is much faster. With details on, our 100-event test run took about 7 minutes.</div>
 
     <h2 id="prerequisites">Prerequisites</h2>
     <ul>
@@ -441,14 +441,14 @@
         <li><strong>Search Query</strong>: keyword or category slug such as <code class="code-inline">conferences</code> or <code class="code-inline">networking</code>.</li>
         <li><strong>Location</strong>: Eventbrite location slug. Default: <code class="code-inline">germany</code>.</li>
         <li><strong>Max Results</strong>: maximum events to return (1 to 5,000). Default: 100. The budget is shared evenly across all search URLs, with unused results rolling over to the next URL.</li>
-        <li><strong>Include Details</strong>: when true (the default), fetches each event's detail page for <code class="code-inline">price</code>, <code class="code-inline">currency</code>, and <code class="code-inline">organizer_*</code> fields. Set to false for faster runs when you only need basic listing data.</li>
+        <li><strong>Include Details</strong>: when true (the default), fetches each event's detail page for the description, FAQ, performers, refund policy and contacts. Price, currency and organizer come without it. Set to false for faster runs.</li>
       </ul>
     </div>
 
     <div class="step" id="step-3">
       <span class="step-number">STEP 3</span>
       <h2>Run and watch the results</h2>
-      <p>Click <strong>Start</strong> at the top right. Events appear in the <strong>Results</strong> tab as the actor pages through the search. Each search page holds up to 20 events (often fewer once promoted duplicates are removed), so a 100-event run reads 5 or more pages. With <code class="code-inline">includeDetails: true</code>, the actor also fetches each event's detail page for ticket price and organizer data.</p>
+      <p>Click <strong>Start</strong> at the top right. Events appear in the <strong>Results</strong> tab as the actor pages through the search. Each search page holds up to 20 events (often fewer once promoted duplicates are removed), so a 100-event run reads 5 or more pages. With <code class="code-inline">includeDetails: true</code>, the actor also fetches each event's detail page for the description, FAQ, performers and refund policy.</p>
       <div class="callout tip"><strong>Search depth:</strong> Eventbrite caps its own search results at 49 pages, which is about 1,000 events per search URL. For more results from a single market, split your search across several cities or categories by providing multiple search URLs.</div>
     </div>
 
@@ -524,7 +524,7 @@ When it's done, drop cancelled events and events that have already started. Tell
       </details>
       <details>
         <summary>Why are some price or organizer fields empty?</summary>
-        <p><code class="code-inline">price</code>, <code class="code-inline">currency</code>, <code class="code-inline">is_free</code> and the <code class="code-inline">organizer_*</code> fields come from each event's detail page, which the actor fetches only when <code class="code-inline">includeDetails</code> is true (the default). If you turned it off for speed, those fields are null. Even with details on, some events publish no price: in our 100-event test run, 9 had none.</p>
+        <p><code class="code-inline">price</code>, <code class="code-inline">currency</code>, <code class="code-inline">is_free</code> and the <code class="code-inline">organizer_*</code> fields come with every event, with or without <code class="code-inline">includeDetails</code>. Some events publish no price: in our 100-event test run, 9 had none.</p>
       </details>
       <details>
         <summary>Can I scrape online or virtual events?</summary>
