@@ -5,9 +5,9 @@
  <meta name="robots" content="noindex, follow">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Funda.nl 抓取器：荷兰房产，energielabel | NanoScrape</title>
- <meta name="description" content="抓取 Funda.nl 在荷兰每个城市的 koop 与 huur 房源。返回 EUR 价格、含荷兰邮编的地址、GPS、卧室、居住面积、建造年份、完整 energielabel（A+++++ 至 G）、30+ 张图片、完整荷兰语 omschrijving。无需登录。每 1,000 条 $3 起。">
+ <meta name="description" content="抓取 Funda.nl 在荷兰每个城市的 koop 与 huur 房源。返回 EUR 价格、含荷兰邮编的地址、卧室、居住面积、energielabel、中介与图片；可选完整描述、全部图片、建造年份与供暖。无需登录。每 1,000 条 $3 起。">
  <meta property="og:title" content="Funda.nl 抓取器：荷兰房产 | NanoScrape">
- <meta property="og:description" content="从 Funda.nl 提取荷兰房产数据。EUR 价格、energielabel、完整荷兰语描述、30+ 张图片、GPS。按结果付费。无需登录。">
+ <meta property="og:description" content="从 Funda.nl 提取荷兰房产数据。EUR 价格、energielabel、居住面积、中介；可选完整荷兰语描述与全部图片。按结果付费。无需登录。">
  <meta property="og:url" content="https://www.nanoscrape.com/actors/funda-nl-scraper/zh/">
  <meta property="og:type" content="website">
  <meta property="og:image" content="https://www.nanoscrape.com/nanoscrape_logo_square.png">
@@ -32,7 +32,7 @@
  "name": "Funda.nl Scraper",
  "applicationCategory": "DeveloperApplication",
  "operatingSystem": "Cloud (Apify)",
- "description": "针对 Funda.nl 的荷兰房产抓取器。返回 EUR 价格、原始挂牌价（用于检测降价）、price_per_m2、含荷兰邮编的完整地址、街区、省份、GPS 坐标、卧室、房间、浴室、居住面积、土地面积、建造年份、完整的荷兰 energielabel 体系（A+++++ 至 G）、供暖方式（Cv-ketel、Stadsverwarming、Warmtepomp）、建造类型（Bestaande bouw 或 Nieuwbouw）、完整荷兰语 omschrijving 以及全部原分辨率图片。涵盖 koop 与 huur。HTTP-only，128MB 内存。",
+ "description": "针对 Funda.nl 的荷兰房产抓取器。返回 EUR 价格、price_per_m2、含荷兰邮编的完整地址、街区、省份、卧室、房间、居住面积、土地面积、energielabel、建造类型（Bestaande bouw 或 Nieuwbouw）、中介与图片。开启 includeListingDetails 后另有完整荷兰语 omschrijving、全部图片、建造年份、供暖、浴室、产权、花园与停车。涵盖 koop 与 huur。128MB 内存。",
  "offers": {
  "@type": "Offer",
  "price": "0.003",
@@ -110,7 +110,7 @@
 
  <div class="detail">
  <h1>Funda.nl 抓取器：荷兰房产，energielabel，35+ 字段</h1>
- <p class="lead">抓取 Funda.nl 上的每条房产。返回 EUR 挂牌价、原始挂牌价（用于检测降价）、price_per_m2、含荷兰邮编（如 1015 BS）的完整地址、街区、省份、GPS、卧室数、房间数、浴室数、居住面积、土地面积、建造年份、完整的荷兰 energielabel 体系（A+++++、A++++、A+++、A++、A+、A 至 G）、供暖方式（Cv-ketel、Stadsverwarming、Warmtepomp）、建造类型（Bestaande bouw vs Nieuwbouw）、3,000-6,000 字的完整荷兰语 omschrijving 以及所有原分辨率图片。涵盖 koop 与 huur 市场。</p>
+ <p class="lead">抓取 Funda.nl 上的每条房产。从 Funda 搜索索引返回 EUR 挂牌价、price_per_m2、含荷兰邮编（如 1015 BS）的完整地址、街区、省份、卧室数、房间数、居住面积、土地面积、energielabel、建造类型（Bestaande bouw vs Nieuwbouw）、中介与图片。开启 <code>includeListingDetails</code> 后还会读取每条房源页面：完整荷兰语 omschrijving、全部图片、建造年份、供暖、浴室、产权、花园与停车。涵盖 koop 与 huur 市场。</p>
 
  <div class="ctas">
  <a target="_blank" rel="sponsored nofollow noopener" href="https://apify.com/santamaria-automations/funda-nl-scraper?fpr=0khfbz&amp;fp_sid=a-funda-nl-scraper-zh" class="btn-primary">在 Apify 上打开 &rarr;</a>
@@ -127,14 +127,14 @@
 
  <h2 class="section-title">您可以抓取的内容</h2>
  <ul>
- <li><strong>价格：</strong>price（EUR）、price_original（检测降价）、price_per_m2、price_currency、listing_type（koop 或 huur）</li>
- <li><strong>户型：</strong>bedrooms、rooms、bathrooms、living_area_m2、plot_size_m2（独立屋）、year_built、property_type（公寓、独立屋、别墅、平房、停车位、土地）</li>
- <li><strong>位置：</strong>address、street、postal_code（荷兰格式带空格，如 1015 BS）、city、neighborhood、province（Noord-Holland、Zuid-Holland 等）、latitude、longitude</li>
- <li><strong>荷兰能源：</strong>energy_label（A+++++ 至 G，正确处理所有加号等级）、heating_type、construction_type</li>
- <li><strong>描述：</strong>完整荷兰语 omschrijving 纯文本，通常 3,000-6,000 字符</li>
- <li><strong>设施：</strong>标签（Balkon、Tuin、Lift、Monumentaal pand、Vrijstaand、隔热等级）</li>
- <li><strong>媒体：</strong>property_image_url、photos（30+ 张原 CDN 分辨率）</li>
- <li><strong>中介：</strong>agent_name（makelaar）、agent_url、agent_phone 与 agent_email（公开时）</li>
+ <li><strong>价格：</strong>price（EUR）、price_per_m2、price_currency、listing_type（koop 或 huur）</li>
+ <li><strong>户型：</strong>bedrooms、rooms、living_area_m2、plot_size_m2（独立屋）、property_type；开启 includeListingDetails 后另有 bathrooms 与 year_built</li>
+ <li><strong>位置：</strong>address、street、postal_code（荷兰格式带空格，如 1015 BS）、city、neighborhood、province（Noord-Holland、Zuid-Holland 等）（不含 GPS 坐标）</li>
+ <li><strong>荷兰能源：</strong>energy_label（Funda 标注时）、construction_type；heating_type 需开启 includeListingDetails</li>
+ <li><strong>描述：</strong>promo_text（中介的简短标语）；完整 omschrijving 纯文本需开启 includeListingDetails</li>
+ <li><strong>设施（需开启 includeListingDetails）：</strong>features、ownership（如 Volle eigendom）、garden、parking</li>
+ <li><strong>媒体：</strong>property_image_url、photos；开启 includeListingDetails 后为房源页面的完整图集</li>
+ <li><strong>中介：</strong>agent_name（makelaar）、agent_url；开启 includeDetails 后有 agent_phone 及（若有）agent_contact_name（Funda 不显示电子邮箱）</li>
  </ul>
 
  <h2 class="section-title">主要使用场景</h2>
@@ -143,14 +143,14 @@
  <li><strong>阿姆斯特丹/鹿特丹/乌得勒支投资研究。</strong>通过 price_per_m2 差值在高增长街区识别被低估的房源</li>
  <li><strong>租金回报（koop vs huur）。</strong>把同一条街上的售卖和出租房源匹配，计算净资本化率</li>
  <li><strong>energielabel 感知估值。</strong>量化 A+++++ 至 G 各能源等级的价格溢价，是荷兰绿色房贷研究的关键</li>
- <li><strong>每日价格变动追踪。</strong>每日执行，按 listing ID 与 price_original 与昨日做差，识别困境出售</li>
+ <li><strong>每日价格变动追踪。</strong>每日执行，按 listing ID 与 price 与昨日做差，识别困境出售</li>
  <li><strong>makelaar 拓客。</strong>按挂牌量、街区占比与价格段定位荷兰中介</li>
  </ul>
 
  <h2 class="section-title">定价</h2>
  <ul>
  <li><strong>搜索结果（SERP）：</strong>每条房源 $0.003</li>
- <li><strong>完整详情（描述、全部图片、建造年份、供暖、房间数）：</strong>每条房源 $0.008</li>
+ <li><strong>开启 includeListingDetails（描述、全部图片、建造年份、供暖、浴室）：</strong>每条房源 $0.008（替代 $0.003，同一行不会重复计费）</li>
  </ul>
  <p style="color:var(--muted); margin-bottom: 24px;"><strong>Apify 新用户？</strong>每个账户均可获得 $5 免费月度平台额度，相当于在付费之前可抓取约 1,600 条 SERP 房源或 600 条带详情的房源。</p>
 
@@ -163,7 +163,7 @@ curl -X POST "https://api.apify.com/v2/acts/santamaria-automations~funda-nl-scra
  "https://www.funda.nl/zoeken/koop?selected_area=%5B%22amsterdam%22%5D&price=%22-500000%22"
  ],
  "maxResults": 300,
- "includeDetails": true
+ "includeListingDetails": true
  }'
 
 <span class="comment"># 或通过 MCP 与 AI 代理配合使用：</span>
