@@ -5,9 +5,9 @@
  <meta name="robots" content="noindex, follow">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Moneyhouse.ch Scraper : Registre du commerce suisse | NanoScrape</title>
- <meta name="description" content="Extraire Moneyhouse.ch, le registre du commerce suisse. Retourne nom, IDE, forme juridique, but, adresse, canton, statut, code NOGA, capital-actions, année d'inscription, conseil d'administration. Paiement au résultat.">
+ <meta name="description" content="Extraire Moneyhouse.ch, le registre du commerce suisse. Retourne nom, IDE, forme juridique, but, adresse, canton, statut, secteur, capital-actions, année d'inscription, conseil d'administration. Paiement au résultat.">
  <meta property="og:title" content="Moneyhouse.ch Scraper : Entreprises suisses, IDE, CA | NanoScrape">
- <meta property="og:description" content="Extraire les données d'entreprises suisses depuis Moneyhouse.ch. IDE, forme juridique, canton, NOGA, capital, conseil d'administration. Dès 0,005$ par entreprise.">
+ <meta property="og:description" content="Extraire les données d'entreprises suisses depuis Moneyhouse.ch. IDE, forme juridique, canton, secteur, capital, conseil d'administration. Dès 0,005$ par entreprise.">
  <meta property="og:url" content="https://www.nanoscrape.com/actors/moneyhouse-ch-scraper/fr/">
  <meta property="og:type" content="website">
  <meta property="og:image" content="https://www.nanoscrape.com/nanoscrape_logo_square.png">
@@ -29,7 +29,7 @@
  {
  "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Moneyhouse.ch Scraper",
  "applicationCategory": "DeveloperApplication", "operatingSystem": "Cloud (Apify)",
- "description": "Scraper du registre du commerce suisse Moneyhouse.ch. Retourne nom, IDE, forme juridique, but, adresse, canton, statut, code NOGA, capital-actions, année d'inscription, conseil d'administration.",
+ "description": "Scraper du registre du commerce suisse Moneyhouse.ch. Retourne nom, IDE, forme juridique, but, adresse, canton, statut, secteur, capital-actions, année d'inscription, conseil d'administration.",
  "offers": { "@type": "Offer", "price": "0.005", "priceCurrency": "USD", "description": "per SERP result" },
  "url": "https://apify.com/santamaria-automations/moneyhouse-ch-scraper?fpr=0khfbz",
  "author": {"@type": "Organization", "name": "NanoScrape", "url": "https://www.nanoscrape.com"}
@@ -84,7 +84,7 @@
 
  <div class="detail">
  <h1>Moneyhouse.ch Scraper : Registre du commerce suisse</h1>
- <p class="lead">Extrayez des données structurées d'entreprises depuis Moneyhouse.ch, un agrégateur du registre du commerce suisse. Retourne le nom, le nom juridique, l'IDE suisse (CHE-xxx.xxx.xxx), la forme juridique (SA, Sàrl, raison individuelle, SCm), le but inscrit au registre, l'adresse complète avec canton, le statut (active, dissoute, en liquidation), le code NOGA, le capital-actions, l'année d'inscription et les membres du conseil d'administration. Données de qualité registre pour KYC, prospection et études marché suisse.</p>
+ <p class="lead">Extrayez des données structurées d'entreprises depuis Moneyhouse.ch, un agrégateur du registre du commerce suisse. Retourne le nom, l'IDE suisse (CHE-xxx.xxx.xxx), la forme juridique (SA, Sàrl, raison individuelle, SCm), le but inscrit au registre, l'adresse complète avec canton, le statut (active, dissoute, en liquidation), le secteur, le capital-actions en CHF, l'année d'inscription et les membres du conseil d'administration. Données de qualité registre pour KYC, prospection et études marché suisse.</p>
 
  <div class="ctas">
  <a target="_blank" rel="sponsored nofollow noopener" href="https://apify.com/santamaria-automations/moneyhouse-ch-scraper?fpr=0khfbz&amp;fp_sid=a-moneyhouse-ch-scraper-fr" class="btn-primary">Ouvrir sur Apify &rarr;</a>
@@ -102,10 +102,10 @@
 
  <h2 class="section-title">Ce que vous pouvez extraire</h2>
  <ul>
- <li><strong>Identité :</strong> company_name, legal_name, uid (CHE-...), legal_form, source_url</li>
- <li><strong>Registre du commerce :</strong> register_purpose (but), share_capital, registration_year, status</li>
+ <li><strong>Identité :</strong> name, uid (CHE-...), legal_form, source_url</li>
+ <li><strong>Registre du commerce :</strong> description (but), share_capital (nombre entier en CHF), currency, year_founded, status</li>
  <li><strong>Adresse :</strong> rue, code postal, ville, canton (ZH, BE, GE, ...)</li>
- <li><strong>Secteur :</strong> code NOGA, description du secteur</li>
+ <li><strong>Secteur :</strong> industry (libellé du secteur)</li>
  <li><strong>Personnes :</strong> membres du conseil d'administration et personnes habilitées à signer avec leurs fonctions</li>
  <li><strong>Filtrage :</strong> recherche par canton, forme juridique ou texte libre</li>
  </ul>
@@ -113,7 +113,7 @@
  <h2 class="section-title">Principaux cas d'usage</h2>
  <ul>
  <li><strong>KYC et due diligence.</strong> Vérifier l'existence de l'entreprise, son statut (active vs. dissoute) et les administrateurs actuels avant signature</li>
- <li><strong>Prospection commerciale suisse.</strong> Construire des listes de leads par canton et NOGA, filtrer sur le capital-actions pour qualifier les comptes</li>
+ <li><strong>Prospection commerciale suisse.</strong> Construire des listes de leads par canton et secteur, filtrer sur le capital-actions pour qualifier les comptes</li>
  <li><strong>Scouting investisseurs.</strong> Trouver des entreprises suisses nouvellement inscrites dans un secteur pour des leads d'investissement ou partenariat</li>
  <li><strong>Suivi faillites et risques.</strong> Tracker les changements de statut sur une watchlist pour détecter les entités dissoutes ou en liquidation</li>
  <li><strong>Cartographie des administrateurs.</strong> Trouver les entreprises où une personne donnée siège au CA (relationship intelligence)</li>
@@ -144,21 +144,22 @@ curl -X POST "https://api.apify.com/v2/acts/santamaria-automations~moneyhouse-ch
  <h2 class="section-title">Champs de sortie</h2>
  <table class="compare-table">
  <tr><th>Champ</th><th>Type</th><th>Exemple</th></tr>
- <tr><td>company_name</td><td>string</td><td>Example SA</td></tr>
+ <tr><td>name</td><td>string</td><td>Example SA</td></tr>
  <tr><td>uid</td><td>string</td><td>CHE-123.456.789</td></tr>
- <tr><td>legal_form</td><td>string</td><td>Société Anonyme (SA)</td></tr>
+ <tr><td>legal_form</td><td>string</td><td>Company limited by shares (AG)</td></tr>
  <tr><td>status</td><td>string</td><td>active</td></tr>
  <tr><td>canton</td><td>string</td><td>GE</td></tr>
  <tr><td>city</td><td>string</td><td>Genève</td></tr>
- <tr><td>noga_code</td><td>string</td><td>62.01</td></tr>
- <tr><td>share_capital</td><td>string</td><td>CHF 100'000</td></tr>
- <tr><td>registration_year</td><td>integer</td><td>2014</td></tr>
- <tr><td>board_members</td><td>object[]</td><td>[{name, role}]</td></tr>
+ <tr><td>industry</td><td>string</td><td>Telephone and telecommunications</td></tr>
+ <tr><td>share_capital</td><td>integer</td><td>100000</td></tr>
+ <tr><td>year_founded</td><td>string</td><td>2014</td></tr>
+ <tr><td>management</td><td>object[]</td><td>[{name, role}]</td></tr>
  </table>
 
  <h2 class="section-title">Notes et limites</h2>
  <ul>
- <li><strong>Données publiques du registre uniquement.</strong> Le scraper retourne ce que Moneyhouse publie publiquement. Les champs premium (scores crédit, finances complètes) ne sont pas dans le périmètre</li>
+ <li><strong>Données publiques du registre uniquement.</strong> Le scraper retourne ce que Moneyhouse publie publiquement. Les champs premium (nombre d'employés, chiffre d'affaires, scores crédit, finances complètes) ne sont pas dans le périmètre. Téléphone, e-mail, site web et code NOGA ne figurent pas sur les pages gratuites de Moneyhouse, ces champs sont null</li>
+ <li><strong>Capital en nombre.</strong> share_capital est un nombre entier en CHF (p. ex. 1800000 pour « 1,8 Mio. » ; Moneyhouse arrondit à partir de 1 Mio.). Null quand Moneyhouse n'affiche pas de capital, par exemple pour les raisons individuelles</li>
  <li><strong>Combiner avec Zefix pour validation croisée.</strong> Zefix est le registre officiel, Moneyhouse ajoute des champs agrégés. Utilisez les deux pour vérifier les écarts</li>
  <li><strong>Les noms sont retournés tels quels.</strong> Les caractères spéciaux dans les noms d'administrateurs (umlauts, accents) sont préservés</li>
  </ul>
